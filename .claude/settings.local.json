@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npm pack *)",
+      "Bash(npm uninstall *)",
+      "Bash(npm link *)",
+      "Bash(npm unlink *)",
+      "Bash(rm -rf node_modules/web-performance-sdk)",
+      "Bash(mkdir -p server)",
+      "Bash(mv server-package.json server/package.json)",
+      "Bash(node *)",
+      "Bash(netstat -ano)",
+      "Bash(curl *)",
+      "Bash(taskkill *)"
+    ]
+  }
+}

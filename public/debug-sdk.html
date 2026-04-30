@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDK Debug Page</title>
+</head>
+<body>
+  <h1>SDK Debug Information</h1>
+  <div id="result"></div>
+
+  <script>
+    // 等待一段时间再检查，确保SDK有足够时间初始化
+    setTimeout(() => {
+      const resultDiv = document.getElementById('result');
+
+      resultDiv.innerHTML += '<p>Checking for WebPerformanceSDK on window...</p>';
+      resultDiv.innerHTML += `<p>window.WebPerformanceSDK exists: ${typeof window.WebPerformanceSDK !== 'undefined'}</p>`;
+
+      if (window.WebPerformanceSDK) {
+        resultDiv.innerHTML += `<p>WebPerformanceSDK type: ${typeof window.WebPerformanceSDK}</p>`;
+        resultDiv.innerHTML += `<p>WebPerformanceSDK methods: ${Object.getOwnPropertyNames(window.WebPerformanceSDK).filter(prop => typeof window.WebPerformanceSDK[prop] === 'function').join(', ')}</p>`;
+      } else {
+        resultDiv.innerHTML += '<p>Looking for other possible SDK instances...</p>';
+
+        // 检查可能存在的其他对象
+        for (let key in window) {
+          if (window[key] && typeof window[key] === 'object') {
+            if (window[key].init && typeof window[key].init === 'function') {
+              resultDiv.innerHTML += `<p>Potential SDK found: ${key}</p>`;
+            }
+          }
+        }
+      }
+
+      // 检查全局变量
+      resultDiv.innerHTML += `<p>Available keys on window: ${Object.keys(window).filter(key => key.toLowerCase().includes('sdk') || key.toLowerCase().includes('perf')).join(', ')}</p>`;
+    }, 2000); // 等待2秒再检查
+  </script>
+</body>
+</html>
