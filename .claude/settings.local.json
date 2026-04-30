@@ -13,7 +13,8 @@
       "Bash(node *)",
       "Bash(netstat -ano)",
       "Bash(curl *)",
-      "Bash(taskkill *)"
+      "Bash(taskkill *)",
+      "Bash(git add *)"
     ]
   }
 }
